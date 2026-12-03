@@ -1,0 +1,21 @@
+BasedOnStyle: Google
+
+# Отступы
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+
+# Фигурная скобка { на той же строчке
+BreakBeforeBraces: Attach
+
+# Автоматический комментарий после закрывающей скобки namespace
+FixNamespaceComments: true
+
+# Максимальная длина строки 
+ColumnLimit: 120
+
+# Выравнивание указателей и ссылок по левому краю
+PointerAlignment: Left
+
+# Сортировка #include по блокам, но без агрессивного перемешивания
+SortIncludes: CaseSensitive

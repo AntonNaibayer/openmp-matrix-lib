@@ -1,0 +1,34 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "msvc-base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "cl.exe",
+                "CMAKE_CXX_FLAGS": "/W4 /permissive- /utf-8 /EHsc"
+            }
+        },
+        {
+            "name": "windows-debug",
+            "displayName": "Windows Debug (с санитайзером)",
+            "inherits": "msvc-base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_MSVC_DEBUG_INFORMATION_FORMAT": "Embedded",
+                "CMAKE_CXX_FLAGS_DEBUG": "/Ob0 /Od /fsanitize=address"
+            }
+        },
+        {
+            "name": "windows-release",
+            "displayName": "Windows Release (макс. скорость)",
+            "inherits": "msvc-base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_CXX_FLAGS_RELEASE": "/O2 /DNDEBUG /arch:AVX2"
+            }
+        }
+    ]
+}
